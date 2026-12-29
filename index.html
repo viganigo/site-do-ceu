@@ -1,8 +1,142 @@
-<html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#9bccfa">
+  <meta name="description" content="Entre Nuvens reúne poesias, músicas instrumentais e ilustrações do céu da manhã à noite.">
+  <title>Entre Nuvens • Céu</title>
+  <link rel="icon" href="imagens/logo.svg">
+  <link rel="preload" href="imagens/ceu.webp" as="image">
+  <link rel="stylesheet" href="estilo.css">
+  <script src="site.js" defer></script>
+</head>
 <body>
-  <h1>Poema Celestial</h1>
-  <h3>por: Víctor Vigânigo</h3>
-  <p> <b>Céu céu céu</b>, você é como um véu</p>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <symbol id="seta" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+      <symbol id="fechar" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+      <symbol id="som" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5zM15 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
+      <symbol id="mudo" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5zM16 9l6 6m0-6-6 6"/></symbol>
+      <symbol id="tocar" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8z"/></symbol>
+      <symbol id="pausa" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+    </defs>
+  </svg>
+  <div class="sky" id="inicio">
+    <header>
+      <a class="logo" href="#inicio"><img src="imagens/logo.svg" width="54" height="46" alt="">Céu</a>
+      <nav aria-label="Principal">
+        <a href="#inicio" aria-current="location">Início</a>
+        <a href="#poesias">Poesias</a>
+        <a href="#musicas">Músicas</a>
+        <a href="#galeria">Galeria</a>
+      </nav>
+      <button class="sound" type="button" aria-pressed="false">
+        <svg aria-hidden="true"><use href="#mudo"/></svg>Som ambiente
+      </button>
+    </header>
+    <div class="ornaments" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      <svg class="flock" viewBox="0 0 160 110" fill="currentColor">
+        <path id="bird" d="M1 4Q17 3 26 14Q35 1 54 0Q34 5 28 19Q26 22 24 19Q18 9 1 4"/>
+        <use href="#bird" transform="translate(82 35) scale(.72) rotate(-13)"/>
+        <use href="#bird" transform="translate(41 74) scale(.49) rotate(6)"/>
+      </svg>
+      <svg class="flight" viewBox="0 0 265 195" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 181C83 176 159 93 101 91S113 210 207 65" stroke="white" stroke-width="2.2" stroke-dasharray="6 7"/>
+        <g stroke="#294f7a" stroke-width="2.1">
+          <path d="M172 24 251 6 221 72 207 48z" fill="#fffefa"/>
+          <path d="M192 39 251 6 204 49 193 63Z" fill="#c3e1fb"/>
+          <path d="M193 63l11-14 5 7Z" fill="#80b6ee"/>
+          <path d="M204 49l17 23 30-66Z" fill="#f7fcff"/>
+        </g>
+      </svg>
+    </div>
+    <div class="welcome">
+      <h1>Entre <em>Nuvens</em></h1>
+      <p>Um cantinho para ler, ouvir e contemplar o céu.</p>
+      <a href="#poesias" class="explore">Explorar o céu <svg aria-hidden="true"><use href="#seta"/></svg></a>
+    </div>
+  </div>
+
+  <main>
+    <section id="poesias">
+      <h2>Poesias</h2>
+      <div class="grid">
+        <article class="morning">
+          <h3>Poema Celestial</h3>
+          <p>O céu é como o mar<br>imenso a navegar<br>mas em tanto céu azul<br>não há nada como tu</p>
+          <button type="button" aria-haspopup="dialog">Ler poesia <svg aria-hidden="true"><use href="#seta"/></svg></button>
+          <template>
+            <p>Céu céu céu,<br>você é como um véu</p>
+            <p>O céu é como o mar<br>imenso a navegar<br>mas em tanto céu azul<br>não há nada como tu</p>
+            <small>Víctor Vigânigo</small>
+          </template>
+        </article>
+        <article class="sunset">
+          <h3>Fim de Tarde</h3>
+          <p>O sol se demora<br>na beira do mar.<br>Há dias que custam<br>a se despedir.</p>
+          <button type="button" aria-haspopup="dialog">Ler poesia <svg aria-hidden="true"><use href="#seta"/></svg></button>
+          <template>
+            <p>O sol se demora<br>na beira do mar.<br>Há dias que custam<br>a se despedir.</p>
+            <p>Já guardei as cadeiras,<br>já fechei o portão.<br>Na parede da sala<br>ainda é verão.</p>
+          </template>
+        </article>
+        <article class="night">
+          <h3>Lua de Papel</h3>
+          <p>Recortei a lua<br>com a ponta do olhar<br>e guardei no bolso<br>um pouco de luar.</p>
+          <button type="button" aria-haspopup="dialog">Ler poesia <svg aria-hidden="true"><use href="#seta"/></svg></button>
+          <template>
+            <p>Recortei a lua<br>com a ponta do olhar<br>e guardei no bolso<br>um pouco de luar.</p>
+            <p>De manhã, no varal,<br>minha camisa azul<br>pingava estrelas<br>no chão do quintal.</p>
+          </template>
+        </article>
+      </div>
+    </section>
+    <section id="musicas">
+      <h2>Músicas</h2>
+      <div class="playlist">
+        <div class="song" data-src="musicas/brisa.mp3">
+          <button type="button"><svg aria-hidden="true"><use href="#tocar"/></svg></button>
+          <h3>Brisa da Manhã</h3>
+          <input type="range" value="0" min="0" max="100" step=".1" disabled>
+          <time>0:00</time>
+        </div>
+        <div class="song" data-src="musicas/horizonte.mp3">
+          <button type="button"><svg aria-hidden="true"><use href="#tocar"/></svg></button>
+          <h3>Horizonte Dourado</h3>
+          <input type="range" value="0" min="0" max="100" step=".1" disabled>
+          <time>0:00</time>
+        </div>
+        <div class="song" data-src="musicas/estrelas.mp3">
+          <button type="button"><svg aria-hidden="true"><use href="#tocar"/></svg></button>
+          <h3>Chuva de Estrelas</h3>
+          <input type="range" value="0" min="0" max="100" step=".1" disabled>
+          <time>0:00</time>
+        </div>
+        <p role="alert"></p>
+      </div>
+    </section>
+    <section id="galeria">
+      <h2>Galeria</h2>
+      <div class="grid">
+        <button type="button"><img loading="lazy" src="imagens/voo.webp" alt="Balões coloridos flutuando entre nuvens ao amanhecer"></button>
+        <button type="button"><img loading="lazy" src="imagens/mar.webp" alt="Céu dourado sobre o mar ao pôr do sol"></button>
+        <button type="button"><img loading="lazy" src="imagens/via-lactea.webp" alt="Via Láctea sobre uma paisagem de montanhas"></button>
+      </div>
+    </section>
+  </main>
+  <footer><a href="#inicio">Voltar ao topo <svg aria-hidden="true"><use href="#seta"/></svg></a></footer>
+  <dialog id="reading" aria-labelledby="title">
+    <button type="button" class="close" aria-label="Fechar"><svg aria-hidden="true"><use href="#fechar"/></svg></button>
+    <h2 id="title"></h2>
+    <div></div>
+  </dialog>
+  <dialog id="picture" aria-label="Galeria de imagens">
+    <button type="button" class="close" aria-label="Fechar"><svg aria-hidden="true"><use href="#fechar"/></svg></button>
+    <img alt="">
+    <button type="button" class="previous" aria-label="Imagem anterior"><svg aria-hidden="true"><use href="#seta"/></svg></button>
+    <button type="button" class="next" aria-label="Próxima imagem"><svg aria-hidden="true"><use href="#seta"/></svg></button>
+  </dialog>
 </body>
-  
 </html>

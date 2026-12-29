@@ -1,0 +1,309 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url(fontes/dm-sans.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Lora;
+  src: url(fontes/lora.woff2) format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Lora;
+  src: url(fontes/lora-italic.woff2) format("woff2");
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --ink: #17355f;
+  --blue: #214777;
+  --paper: #fafcff;
+  --serif: Lora, Georgia, serif;
+  scroll-behavior: smooth;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  font: 500 16px/1.5 "DM Sans", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+a, button { color: inherit; text-decoration: none }
+button {
+  border: 0;
+  padding: 0;
+  font: inherit;
+  background: none;
+  cursor: pointer;
+}
+button svg, a svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:focus-visible { outline: 3px solid #205ca7; outline-offset: 4px }
+h1, h2, h3, p { margin: 0 }
+h1, h2, h3 { font-family: var(--serif); line-height: 1.2; font-weight: 500 }
+.sky {
+  position: relative;
+  isolation: isolate;
+  height: clamp(500px, 39.8vw, 710px);
+  background:
+    linear-gradient(transparent 88%, var(--paper)),
+    linear-gradient(#d8edff85, #eff8ff38 55%, transparent 90%),
+    #9bceff url(imagens/ceu.webp) center/100% 100% no-repeat;
+}
+header, nav, .logo, .sound, .explore, article button, footer a {
+  display: flex;
+  align-items: center;
+}
+header {
+  width: min(87%, 1360px);
+  margin: auto;
+  height: clamp(88px, 7vw, 116px);
+  justify-content: space-between;
+}
+.logo { gap: 9px; font: 600 35px/1 var(--serif); letter-spacing: -.045em }
+nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: clamp(32px, 3.3vw, 56px);
+  font-size: 17px;
+  font-weight: 600;
+}
+nav a { position: relative; padding: 10px 0 }
+nav a::after {
+  content: "";
+  height: 2px;
+  background: currentColor;
+  border-radius: 5px;
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  width: 100%;
+  transform: scaleX(0);
+  transition: transform .2s;
+}
+nav a[aria-current]::after, nav a:hover::after { transform: scaleX(1) }
+.sound {
+  gap: 9px;
+  padding: 10px 17px;
+  border: 1px solid #ffffffa8;
+  background: #ffffff65;
+  border-radius: 40px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background .2s;
+}
+.sound:hover, .sound[aria-pressed=true] { background: #ffffffe0 }
+.welcome {
+  position: absolute;
+  top: 51%;
+  transform: translateY(-50%);
+  text-align: center;
+  width: 100%;
+}
+h1 { font-size: clamp(78px, 7.75vw, 140px); letter-spacing: -.045em; line-height: 1.15 }
+h1 em { font-weight: 500; letter-spacing: -.035em }
+.welcome p { font-size: clamp(18px, 1.48vw, 25px); margin: 18px 10px 30px; font-weight: 450 }
+.explore {
+  width: fit-content;
+  margin: auto;
+  background: var(--ink);
+  color: white;
+  font-size: 16px;
+  padding: 15px 25px 15px 28px;
+  border-radius: 50px;
+  gap: 15px;
+  box-shadow: 0 5px 16px #204a7521;
+  transition: transform .2s, background .2s;
+}
+.explore:hover { transform: translateY(-3px); background: #254e84 }
+.explore svg { transform: rotate(90deg) }
+
+.ornaments { position: absolute; inset: 0; z-index: -1; pointer-events: none }
+.ornaments > * { position: absolute }
+.flight { width: 15%; top: 26%; right: 10%; animation: drift 6s ease-in-out infinite }
+.flight > path { stroke: #295584; opacity: .78 }
+.flock { width: 10%; top: 35%; left: 13.5%; color: #274e7c; transform: rotate(-9deg) }
+.ornaments i, h2::before, h2::after {
+  clip-path: polygon(50% 0, 60% 35%, 68% 43%, 100% 50%, 68% 57%, 60% 65%, 50% 100%, 40% 65%, 32% 57%, 0 50%, 32% 43%, 40% 35%);
+}
+.ornaments i { background: #fff; width: 1.5%; aspect-ratio: .82; animation: shine 4s ease-in-out infinite }
+.ornaments i:nth-child(1) { left: 8%; top: 28%; width: 1.1% }
+.ornaments i:nth-child(2) { left: 26%; top: 24%; width: 1.8% }
+.ornaments i:nth-child(3) { left: 24.7%; top: 29%; width: .8% }
+.ornaments i:nth-child(4) { left: 28%; top: 60%; width: 1.2% }
+.ornaments i:nth-child(5) { right: 28%; top: 21%; width: .95% }
+.ornaments i:nth-child(6) { right: 23.4%; top: 46%; width: 1.6% }
+.ornaments i:nth-child(7) { right: 22.6%; top: 51%; width: .72% }
+.ornaments i:nth-child(8) { right: 7.3%; top: 24%; width: .9% }
+.ornaments i:nth-child(9) { left: 35%; top: 71%; width: .85% }
+.ornaments i:nth-child(odd) { animation-delay: -2s }
+@keyframes drift { 50% { transform: translateY(-6px) rotate(-2deg) } }
+@keyframes shine { 50% { opacity: .58; transform: scale(.8) } }
+
+main { width: min(85%, 1190px); margin: auto }
+section { padding: 72px 0 0; scroll-margin-top: 12px }
+#poesias { padding-top: 32px }
+h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  font-size: clamp(37px, 3.15vw, 55px);
+  letter-spacing: -.04em;
+  margin-bottom: 34px;
+}
+h2::before, h2::after {
+  content: "";
+  width: .45em;
+  height: .56em;
+  background: #769bcc;
+}
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2vw, 32px) }
+article, #galeria button {
+  position: relative;
+  border-radius: 22px;
+  transition: transform .25s, box-shadow .25s;
+}
+.morning { --art: url(imagens/manha.webp); --tint: #d5efff }
+.sunset { --art: url(imagens/tarde.webp); --tint: #ffdfce }
+.night { --art: url(imagens/noite.webp); --tint: #dfd7fa }
+article, #reading { background: var(--art) center/100% 100% no-repeat var(--tint) }
+article {
+  padding: clamp(24px, 2.25vw, 38px);
+  min-height: 275px;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+article h3 { font-size: clamp(23px, 1.85vw, 32px); letter-spacing: -.03em; font-weight: 600 }
+article p { font: 400 clamp(16px, 1.15vw, 19px)/1.68 var(--serif); margin: 16px 0 24px }
+article button { margin-top: auto; gap: 10px; font-size: 15px; font-weight: 650 }
+article button::after { content: ""; position: absolute; inset: 0; border-radius: 22px }
+article:hover, #galeria button:hover {
+  transform: scale(1.012);
+  box-shadow: 0 15px 30px #20396114;
+}
+.playlist { max-width: 850px; margin: auto }
+.song {
+  display: grid;
+  grid-template-columns: 48px 215px 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: 19px 4px;
+  border-bottom: 1px solid #d7e4f5;
+}
+.song:first-child { border-top: 1px solid #d7e4f5 }
+.song button, dialog button {
+  height: 46px;
+  width: 46px;
+  border-radius: 50%;
+  background: #dcefff;
+  display: grid;
+  place-items: center;
+}
+.song:nth-child(2) button { background: #ffe0ce }
+.song:nth-child(3) button { background: #e2dcff }
+.song button:hover, .song button.playing { background: var(--blue); color: white }
+.song h3 { font-size: 20px }
+.song input {
+  width: 100%;
+  height: 22px;
+  appearance: none;
+  background: linear-gradient(to right, var(--blue) var(--played, 0%), #d6e4f4 0) center/100% 5px no-repeat;
+  cursor: pointer;
+  margin: 0;
+}
+.song input::-webkit-slider-thumb {
+  appearance: none;
+  border-radius: 50%;
+  background: var(--blue);
+  width: 14px;
+  height: 14px;
+}
+.song input::-moz-range-thumb { border: none; background: var(--blue); border-radius: 50% }
+.song time { font-variant-numeric: tabular-nums; font-size: 14px }
+#galeria img { width: 100%; display: block; aspect-ratio: 1.5; object-fit: cover; border-radius: inherit }
+footer { padding: 78px 0 48px; background: linear-gradient(transparent, #d9ecff) }
+footer a { justify-content: center; gap: 8px; width: fit-content; margin: auto }
+footer svg { transform: rotate(-90deg) }
+
+body:has(dialog[open]) { overflow: hidden }
+dialog { border: 0; padding: 0; color: inherit; border-radius: 22px; max-height: 90dvh; max-width: 92vw }
+dialog::backdrop { background: #10274e8f; backdrop-filter: blur(6px) }
+dialog button { position: absolute; background: #ffffffdf; height: 40px; width: 40px }
+dialog button:hover { background: white }
+.close { top: 14px; right: 14px }
+#reading { width: 540px; text-align: center; padding: 70px 12px 54px; background-size: cover; background-position: left; box-shadow: inset 0 0 0 550px #ffffff47 }
+#reading h2 { font-size: 32px; margin-bottom: 25px; gap: 12px }
+#reading p { font: 400 20px/1.7 var(--serif); margin: 18px auto }
+#reading small { display: block; margin-top: 28px; font-size: 16px }
+#picture img { display: block; max-width: 100%; max-height: 88dvh; object-fit: contain }
+.previous, .next { top: calc(50% - 20px) }
+.previous { left: 14px; transform: rotate(180deg) }
+.next { right: 14px }
+
+@media (max-width: 1000px) {
+  header, main { width: 92% }
+  nav { gap: 24px; font-size: 16px }
+  .flight { right: 4%; top: 26% }
+  .flock { left: 9%; width: 12% }
+  article { padding: 22px 18px; min-height: 250px }
+  article p { font-size: 15px }
+  .grid { gap: 14px }
+}
+@media (max-width: 760px) {
+  header { height: 115px; padding: 14px 2% 0; align-items: flex-start }
+  .logo { font-size: 28px; gap: 6px }
+  .logo img { width: 43px; height: 37px }
+  .sound { font-size: 13px; padding: 8px 13px }
+  nav { top: 66px; gap: clamp(19px, 6vw, 34px); font-size: 15px }
+  .sky { height: 525px; background-size: 100% 100%, 100% 100%, 115% 78%; background-position: center, center, center bottom; background-color: #58a0ef }
+  .welcome { top: 54% }
+  h1 { font-size: min(12.8vw, 72px) }
+  .welcome p { font-size: 17px; max-width: 295px; margin: 16px auto 26px }
+  .flight { top: 23%; width: min(23%, 90px); right: 8% }
+  .flock { top: 27%; width: min(15%, 72px); left: 12% }
+  .ornaments i { scale: 1.7 }
+  .ornaments i:nth-child(2) { left: 35%; top: 27% }
+  .ornaments i:nth-child(3) { left: 32%; top: 30% }
+  .ornaments i:nth-child(4) { left: 14%; top: 56% }
+  .ornaments i:nth-child(6) { right: 12%; top: 58% }
+  .ornaments i:nth-child(7) { right: 10%; top: 61% }
+  .explore { font-size: 15px; padding: 13px 22px }
+  main { width: min(89%, 480px) }
+  .grid { grid-template-columns: 1fr; gap: 20px }
+  section { padding-top: 50px }
+  #poesias { padding-top: 18px }
+  h2 { margin-bottom: 25px; font-size: 35px }
+  article { padding: 27px; min-height: 265px }
+  article h3 { font-size: 25px }
+  article p { font-size: 16px }
+  .song { grid-template-columns: 44px 1fr auto; gap: 6px 16px }
+  .song h3 { font-size: 17px }
+  .song button { grid-row: 1 / 3; width: 44px; height: 44px }
+  .song input { grid-row: 2; grid-column: 2 / 4 }
+  #reading h2 { font-size: 26px }
+}
+@media (max-width: 380px) {
+  nav { gap: 16px }
+  article { padding: 21px }
+  article p { font-size: 15px }
+  .welcome p { max-width: 240px }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto }
+  *, *::before, *::after { animation: none !important; transition: none !important }
+  article:hover, #galeria button:hover, .explore:hover { transform: none }
+}
